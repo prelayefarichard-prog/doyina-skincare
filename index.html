@@ -1,0 +1,835 @@
+<!-- ... existing code ... -->
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF6EE',
+            blush: '#F8C9B8',
+            peachDeep: '#F3B39B',
+            caramel: '#A5583B',
+            rose: '#DF3879',
+            roseDeep: '#B8235D',
+            espresso: '#2D160E',
+            espressoSoft: '#663E30',
+            divider: '#F3D6C6',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(45, 22, 14, 0.08)',
+            card: '0 14px 36px rgba(45, 22, 14, 0.07)',
+            glow: '0 0 38px rgba(223, 56, 121, 0.22)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       SLOW, UNHURRIED LIQUID GLASS SYSTEM & COMPOSITE-ONLY GPU OPTIMIZATION
+       ========================================================================= */
+    :root {
+      --cream: #FDF6EE;
+      --blush: #F8C9B8;
+      --peach-deep: #F3B39B;
+      --caramel: #A5583B;
+      --rose: #DF3879;
+      --rose-deep: #B8235D;
+      --espresso: #2D160E;
+      --espresso-soft: #663E30;
+      --glass-tint: rgba(255, 250, 246, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 18px 45px rgba(45, 22, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+      --ease-slow: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --ease-glacier: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--espresso);
+    }
+
+    /* Gentle unhurried micro-press using transform only (no bounce/overshoot) */
+    @keyframes hapticGlide {
+      0% { transform: scale3d(1, 1, 1); }
+      50% { transform: scale3d(0.985, 0.985, 1); }
+      100% { transform: scale3d(1, 1, 1); }
+    }
+    .haptic-press {
+      animation: hapticGlide 1.45s var(--ease-slow);
+    }
+
+    /* Very slow ambient glow blob drift cycles (58s - 88s, transform only) */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale3d(1, 1, 1) rotate(0deg); }
+      50% { transform: translate3d(28px, -24px, 0) scale3d(1.04, 1.04, 1) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale3d(1, 1, 1) rotate(0deg); }
+      50% { transform: translate3d(-26px, 22px, 0) scale3d(1.045, 1.045, 1) rotate(-4deg); }
+    }
+    .blob-1 { animation: floatSlow 62s ease-in-out infinite; will-change: transform; }
+    .blob-2 { animation: floatReverse 74s ease-in-out infinite; will-change: transform; }
+    .blob-3 { animation: floatSlow 84s ease-in-out infinite 6s; will-change: transform; }
+    .blob-4 { animation: floatReverse 68s ease-in-out infinite 4s; will-change: transform; }
+
+    /* Lightweight capped bokeh dots (9 dots, transform + opacity only) */
+    @keyframes bokehDrift {
+      0% { transform: translate3d(0, 0, 0) scale3d(0.92, 0.92, 1); opacity: 0; }
+      22% { opacity: 0.55; }
+      55% { transform: translate3d(10px, -38px, 0) scale3d(1.03, 1.03, 1); opacity: 0.65; }
+      85% { opacity: 0.35; }
+      100% { transform: translate3d(-6px, -76px, 0) scale3d(0.94, 0.94, 1); opacity: 0; }
+    }
+    .bokeh-dot {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: bokehDrift var(--dur, 64s) var(--ease-slow) infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Core Liquid Glass Surface */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(135deg, var(--glass-tint), rgba(253, 246, 238, 0.34));
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Deeper Liquid Glass for modals, drawers & marquee */
+    .liquid-glass-strong {
+      background: linear-gradient(145deg, rgba(255, 250, 246, 0.84), rgba(253, 246, 238, 0.68));
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Caramel Glass CTA Pill */
+    .liquid-glass-gold {
+      background: linear-gradient(135deg, rgba(165, 88, 59, 0.9), rgba(102, 62, 48, 0.88));
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 14px 32px rgba(45, 22, 14, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    /* Rose Liquid Glass Pill */
+    .liquid-glass-rose {
+      background: linear-gradient(135deg, rgba(223, 56, 121, 0.92), rgba(184, 35, 93, 0.88));
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 14px 34px rgba(184, 35, 93, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    /* Very slow continuous marquee (110s, transform only) */
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 110s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:active .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Slow, steady Scroll Reveal (1.75s, transform + opacity only) */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 1.65s var(--ease-slow), transform 1.85s var(--ease-glacier);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Slow cross-fade entrance for dynamic cards (1.55s, transform + opacity only) */
+    @keyframes crossFadeUp {
+      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .animate-swap {
+      animation: crossFadeUp 1.55s var(--ease-glacier) both;
+    }
+
+    /* Slow staggered entrance for Welcome Pop-Up elements (1.5s - 1.8s, transform + opacity only) */
+    @keyframes popInSlow {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale3d(0.985, 0.985, 1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+    }
+    .pop-in-header {
+      animation: popInSlow 1.55s var(--ease-glacier) 0.1s both;
+    }
+    .pop-in-frame {
+      animation: popInSlow 1.65s var(--ease-glacier) 0.35s both;
+    }
+    .swatch-pop-in {
+      animation: popInSlow 1.6s var(--ease-glacier) var(--stagger, 0ms) both;
+    }
+
+    /* Slow unhurried swatch hover & active states (transform + opacity only) */
+    .swatch-orb {
+      transition: transform 1.45s var(--ease-glacier);
+      will-change: transform;
+    }
+    .swatch-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 1.45s var(--ease-glacier), opacity 1.35s var(--ease-slow);
+      will-change: transform;
+    }
+    .swatch-btn::after {
+      content: "";
+      position: absolute;
+      inset: -35% -60%;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 38%,
+        rgba(255, 250, 240, 0.42) 50%,
+        rgba(255, 255, 255, 0) 62%
+      );
+      transform: translate3d(-45%, 0, 0);
+      transition: transform 2.1s var(--ease-glacier), opacity 1.35s var(--ease-slow);
+      will-change: transform, opacity;
+    }
+    .swatch-btn:hover::after {
+      opacity: 1;
+      transform: translate3d(45%, 0, 0);
+    }
+    .swatch-btn:hover {
+      transform: translate3d(0, -4px, 0);
+    }
+    .swatch-btn:active {
+      transform: translate3d(0, 1px, 0) scale3d(0.985, 0.985, 1);
+    }
+    .swatch-btn:hover .swatch-orb {
+      transform: scale3d(1.07, 1.07, 1);
+    }
+    .swatch-btn.active {
+      transform: translate3d(0, -2px, 0);
+      background: linear-gradient(135deg, rgba(255, 252, 248, 0.92), rgba(248, 201, 184, 0.55));
+      border-color: rgba(165, 88, 59, 0.72);
+    }
+    .swatch-btn.active .swatch-orb {
+      transform: scale3d(1.08, 1.08, 1);
+    }
+
+    /* Very slow gentle pulse for floating WhatsApp button (12s, scale3d + opacity halo only) */
+    @keyframes softPulse {
+      0%, 100% { transform: scale3d(1, 1, 1); }
+      50% { transform: scale3d(1.035, 1.035, 1); }
+    }
+    @keyframes haloFade {
+      0%, 100% { transform: scale3d(1, 1, 1); opacity: 0.35; }
+      50% { transform: scale3d(1.28, 1.28, 1); opacity: 0; }
+    }
+    .wa-pulse {
+      animation: softPulse 12s ease-in-out infinite;
+      will-change: transform;
+    }
+    .wa-pulse::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(223, 56, 121, 0.35);
+      pointer-events: none;
+      animation: haloFade 12s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Liquid Glass Product Card with slow transform & slow diagonal sheen (opacity + transform only) */
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      contain: layout style paint;
+      transition: transform 1.5s var(--ease-glacier), opacity 1.35s var(--ease-slow);
+      will-change: transform;
+    }
+    .product-card:hover {
+      transform: translate3d(0, -5px, 0);
+    }
+    .product-card:active {
+      transform: translate3d(0, -1px, 0) scale3d(0.99, 0.99, 1);
+    }
+    /* Slow golden-cream diagonal light sheen using transform + opacity only */
+    .product-card::after {
+      content: "";
+      position: absolute;
+      inset: -35% -60%;
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 38%,
+        rgba(255, 250, 240, 0.42) 50%,
+        rgba(255, 255, 255, 0) 62%
+      );
+      transform: translate3d(-45%, 0, 0);
+      transition: transform 2.1s var(--ease-glacier), opacity 1.35s var(--ease-slow);
+      will-change: transform, opacity;
+    }
+    .product-card:hover::after {
+      opacity: 1;
+      transform: translate3d(45%, 0, 0);
+    }
+
+    /* Slow non-blocking Toast transition (opacity + transform only) */
+    #toast {
+      transition: transform 1.5s var(--ease-glacier), opacity 1.35s var(--ease-slow);
+      will-change: transform, opacity;
+    }
+
+    /* Slow Modal & Drawer transitions (opacity + transform only) */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s var(--ease-slow);
+      will-change: opacity;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel-anim {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale3d(0.98, 0.98, 1);
+      transition: opacity 1.45s var(--ease-slow), transform 1.65s var(--ease-glacier);
+      will-change: transform, opacity;
+    }
+    .modal-backdrop.is-open .modal-panel-anim {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+    .drawer-panel-anim {
+      transform: translate3d(100%, 0, 0);
+      transition: transform 1.75s var(--ease-glacier);
+      will-change: transform;
+    }
+    .modal-backdrop.is-open .drawer-panel-anim {
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Full-Screen Welcome Pop-Up Overlay slow transitions (opacity + transform only) */
+    #toneModal {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+      transition: opacity 1.5s var(--ease-slow), transform 1.7s var(--ease-glacier);
+      transform-origin: center center;
+      will-change: opacity, transform;
+    }
+    #toneModal.overlay-opening {
+      opacity: 0;
+      transform: scale3d(0.97, 0.97, 1);
+    }
+    #toneModal.overlay-hidden {
+      opacity: 0;
+      transform: scale3d(1.02, 1.02, 1);
+      pointer-events: none;
+    }
+
+    /* Reduced Motion Accessibility Guardrail */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <!-- ==================== FULL-SCREEN WELCOME POP-UP PAGE (19387.JPG LAYOUT) ==================== -->
+  <div id="toneModal" role="dialog" aria-modal="true" aria-label="Select your skin tone"
+       class="fixed inset-0 z-[100] flex flex-col items-center justify-start px-3.5 py-3 sm:px-6 sm:py-5 overflow-y-auto bg-cream/85 backdrop-blur-2xl">
+    <!-- Gentle Ambient Glow Blobs & Lightweight Bokeh Dots inside Pop-Up -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="blob-1 absolute -top-24 -left-24 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-blush/55 blur-3xl"></div>
+      <div class="blob-2 absolute top-1/3 -right-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-peachDeep/35 blur-3xl"></div>
+      <div class="blob-3 absolute -bottom-24 left-1/4 w-72 h-72 sm:w-[24rem] sm:h-[24rem] rounded-full bg-caramel/15 blur-3xl"></div>
+      <div class="bokeh-dot w-2 h-2 bg-peachDeep/75 top-[20%] left-[18%]" style="--dur: 62s; --delay: 0s;"></div>
+      <div class="bokeh-dot w-2.5 h-2.5 bg-blush top-[54%] right-[16%]" style="--dur: 74s; --delay: 8s;"></div>
+      <div class="bokeh-dot w-2 h-2 bg-white/90 top-[32%] left-[76%]" style="--dur: 68s; --delay: 14s;"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-lg my-auto flex flex-col gap-3.5">
+      <!-- Top Header Pill Bar Inside Pop-Up Frame -->
+      <div class="pop-in-header liquid-glass-strong w-full px-5 py-3.5 sm:px-6 sm:py-4 rounded-[2rem] flex items-center justify-between gap-3">
+        <div class="flex flex-col leading-tight text-left">
+          <p class="font-serif font-bold text-lg sm:text-2xl tracking-wide text-espresso uppercase">
+            DOYINA <span class="font-medium text-caramel">SKINCARE</span>
+          </p>
+          <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] uppercase text-espressoSoft mt-0.5">
+            GLOW BEYOND BEAUTY
+          </span>
+        </div>
+
+        <button id="modal-bag-btn" type="button" aria-label="Open Inquiry Bag"
+                class="liquid-glass shrink-0 inline-flex items-center gap-2.5 px-4 py-2 rounded-full hover:bg-white/75 transition-transform duration-[1400ms] active:scale-[0.985]">
+          <svg class="w-4 h-4 text-caramel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span id="modal-bag-count-badge"
+                class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-rose text-white text-[11px] font-bold transition-transform duration-[1400ms]">
+            0
+          </span>
+        </button>
+      </div>
+
+      <!-- Large Rounded Frosted Outer Frame Housing 2-Column Swatch Grid & Bold Bottom Prompt -->
+      <div class="pop-in-frame liquid-glass w-full rounded-[2.25rem] p-4 sm:p-6">
+        <div id="skin-swatch-grid" class="grid grid-cols-2 gap-3.5 sm:gap-5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <p class="mt-5 text-center font-bold text-base sm:text-lg text-espresso tracking-tight">
+          Select your skin tone
+        </p>
+
+        <div class="mt-2 flex justify-center">
+          <button id="skip-tone-btn" type="button"
+                  class="text-[11px] sm:text-xs font-medium text-espressoSoft/85 hover:text-espresso underline decoration-espressoSoft/35 underline-offset-4 px-3 py-1 rounded-full transition-colors duration-700">
+            Skip &amp; browse all products
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GLOBAL FLOATING AMBIENT ORBS (CAPPED BOKEH) ==================== -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="blob-1 absolute -top-28 -left-24 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full bg-blush/45 blur-3xl"></div>
+    <div class="blob-2 absolute top-1/4 -right-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-peachDeep/28 blur-3xl"></div>
+    <div class="blob-3 absolute bottom-10 left-1/4 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-blush/40 blur-3xl"></div>
+    <div class="blob-4 absolute -bottom-24 right-1/5 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-caramel/12 blur-3xl"></div>
+    <!-- 6 subtle floating bokeh dots in global backdrop (9 total with pop-up) -->
+    <div class="bokeh-dot w-2 h-2 bg-peachDeep/65 top-[22%] left-[14%]" style="--dur: 66s; --delay: 0s;"></div>
+    <div class="bokeh-dot w-2.5 h-2.5 bg-blush/85 top-[48%] right-[12%]" style="--dur: 78s; --delay: 9s;"></div>
+    <div class="bokeh-dot w-1.5 h-1.5 bg-caramel/40 top-[68%] left-[22%]" style="--dur: 60s; --delay: 5s;"></div>
+    <div class="bokeh-dot w-2 h-2 bg-white/85 top-[34%] left-[72%]" style="--dur: 72s; --delay: 13s;"></div>
+    <div class="bokeh-dot w-2 h-2 bg-peachDeep/55 top-[78%] right-[28%]" style="--dur: 82s; --delay: 3s;"></div>
+    <div class="bokeh-dot w-2.5 h-2.5 bg-blush/70 top-[15%] right-[35%]" style="--dur: 76s; --delay: 11s;"></div>
+  </div>
+
+  <!-- ==================== FLOATING PILL LIQUID GLASS HEADER ==================== -->
+  <header class="sticky top-3 sm:top-4 z-40 px-3 sm:px-6 transition-transform duration-[1500ms]">
+    <div class="liquid-glass max-w-6xl mx-auto px-4 sm:px-6 py-3 rounded-full flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col leading-tight group pl-1">
+        <span class="font-serif font-bold text-lg sm:text-2xl tracking-wide text-espresso group-hover:text-caramel transition-colors duration-700">
+          DOYINA <span class="font-medium text-caramel">SKINCARE</span>
+        </span>
+        <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] uppercase text-espressoSoft">
+          Glow Beyond Beauty
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-espressoSoft">
+        <a href="#skin-selector" class="hover:text-espresso transition-colors duration-700">Skin Selector</a>
+        <a href="#recommendations" class="hover:text-espresso transition-colors duration-700">Custom Routine</a>
+        <a href="#catalog" class="hover:text-espresso transition-colors duration-700">All Products</a>
+        <a href="#contact" class="hover:text-espresso transition-colors duration-700">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <button id="change-shade-btn" type="button"
+                class="liquid-glass inline-flex items-center gap-1.5 hover:bg-white/65 text-espresso text-xs font-semibold px-3 py-2 rounded-full transition-transform duration-[1400ms] active:scale-[0.985]">
+          <span class="w-2 h-2 rounded-full bg-caramel"></span>
+          <span id="change-shade-label">Change Shade</span>
+        </button>
+
+        <button id="haptics-toggle-btn" type="button" aria-pressed="true" title="Toggle Haptic Feedback"
+                class="liquid-glass hidden sm:inline-flex items-center gap-1.5 hover:bg-white/65 text-espressoSoft text-[11px] font-semibold px-3 py-2 rounded-full transition-transform duration-[1400ms] active:scale-[0.985]">
+          <span id="haptics-dot" class="w-1.5 h-1.5 rounded-full bg-rose transition-opacity duration-700"></span>
+          <span id="haptics-label">Haptics: On</span>
+        </button>
+
+        <button id="bag-toggle-btn" type="button"
+                class="liquid-glass relative inline-flex items-center gap-1.5 hover:bg-white/65 text-espresso text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full transition-transform duration-[1400ms] active:scale-[0.985]">
+          <svg class="w-4 h-4 text-caramel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span class="hidden sm:inline">Inquiry Bag</span>
+          <span id="bag-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-rose text-white text-[10px] font-bold transition-transform duration-[1400ms]">0</span>
+        </button>
+
+        <a href="https://wa.me/2348026295917?text=Hi%20DOYINA%20SKINCARE%2C%20I%20would%20love%20to%20learn%20more%20about%20your%20products."
+           target="_blank" rel="noopener noreferrer"
+           class="liquid-glass-rose hidden sm:inline-flex items-center gap-2 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition-transform duration-[1400ms] hover:-translate-y-0.5 active:scale-[0.985]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.264 8.264 0 01-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.183 8.183 0 012.41 5.83c.02 4.54-3.68 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="skin-selector" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20" style="contain: layout style;">
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <span class="liquid-glass inline-flex items-center gap-2 mb-5 px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.16em] uppercase text-caramel">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose"></span>
+          Personalized Skincare Concierge
+        </span>
+
+        <h1 class="font-serif font-bold text-3xl sm:text-5xl lg:text-6xl text-espresso tracking-tight leading-[1.12] max-w-3xl mx-auto">
+          Your Skin Deserves a <span class="italic text-caramel">Luminous Glow</span>
+        </h1>
+        <p class="mt-4 sm:mt-5 text-sm sm:text-base text-espressoSoft max-w-xl mx-auto leading-relaxed">
+          Your custom Doyina Skincare routine—crafted to brighten, nourish, and restore healthy, even radiance.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <button id="hero-change-shade-btn" type="button"
+                  class="liquid-glass-gold inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white hover:-translate-y-0.5 transition-transform duration-[1500ms] active:scale-[0.985]">
+            <span class="w-2.5 h-2.5 rounded-full bg-blush"></span>
+            Switch Skin Shade
+          </button>
+          <button id="reset-filter-btn" type="button"
+                  class="text-xs sm:text-sm font-semibold text-caramel hover:text-espresso underline decoration-peachDeep underline-offset-4 px-2 py-2 transition-colors duration-700">
+            View All / Bestsellers
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIQUID GLASS ANIMATED MARQUEE BANNER ==================== -->
+    <section class="marquee-wrap liquid-glass relative overflow-hidden text-espresso py-3.5 border-x-0 select-none" style="contain: layout style paint;" aria-label="Brand Benefits">
+      <div class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
+        <span>Brighten</span><span class="text-caramel">✦</span>
+        <span>Nourish</span><span class="text-rose">✦</span>
+        <span>Glow</span><span class="text-caramel">✦</span>
+        <span>Even Skin Tone</span><span class="text-rose">✦</span>
+        <span>Fast Absorbing</span><span class="text-caramel">✦</span>
+        <span>Non-Greasy</span><span class="text-rose">✦</span>
+        <span>Glow Beyond Beauty</span><span class="text-caramel">✦</span>
+        <!-- Duplicated for seamless infinite loop -->
+        <span>Brighten</span><span class="text-caramel">✦</span>
+        <span>Nourish</span><span class="text-rose">✦</span>
+        <span>Glow</span><span class="text-caramel">✦</span>
+        <span>Even Skin Tone</span><span class="text-rose">✦</span>
+        <span>Fast Absorbing</span><span class="text-caramel">✦</span>
+        <span>Non-Greasy</span><span class="text-rose">✦</span>
+        <span>Glow Beyond Beauty</span><span class="text-caramel">✦</span>
+      </div>
+    </section>
+
+    <!-- ==================== PERSONALIZED "CUSTOM GLOW ROUTINE" SECTION ==================== -->
+    <section id="recommendations" class="py-14 sm:py-20" style="contain: layout style;">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div id="rec-banner" class="liquid-glass reveal mb-10 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span id="rec-badge" class="liquid-glass-gold inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-white text-[11px] font-semibold tracking-wider uppercase mb-3">
+              Signature Glow Routine
+            </span>
+            <h2 id="rec-heading" class="font-serif font-bold text-2xl sm:text-4xl text-espresso leading-tight">
+              Your Custom Glow Routine
+            </h2>
+            <p id="rec-note" class="mt-2 text-sm sm:text-base text-espressoSoft leading-relaxed">
+              Select a skin tone to unlock tailored product picks, or begin with our three most-loved essentials for radiant, nourished skin.
+            </p>
+          </div>
+          <a href="#catalog" class="liquid-glass shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-espresso hover:bg-white/65 text-sm font-semibold transition-transform duration-[1500ms] hover:-translate-y-0.5 active:scale-[0.985]">
+            Explore All Products
+            <svg class="w-4 h-4 text-caramel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Cross-fading Recommended Cards Grid -->
+        <div id="recommended-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE PRODUCT CATALOG ==================== -->
+    <section id="catalog" class="py-16 sm:py-24 border-t border-divider" style="contain: layout style;">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="reveal text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-semibold tracking-[0.2em] uppercase text-caramel">
+            Complete Collection
+          </span>
+          <h2 class="mt-2 font-serif font-bold text-3xl sm:text-4xl text-espresso">
+            All Doyina Skincare Products
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-espressoSoft">
+            Filter by category, tap any card for a quick view, add favorites to your Inquiry Bag, or order directly on WhatsApp in one tap.
+          </p>
+        </div>
+
+        <!-- Liquid Glass Category Filter Tabs -->
+        <div id="category-tabs" class="reveal flex flex-wrap items-center justify-center gap-2.5 mb-12">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Full Product Grid -->
+        <div id="all-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="contact" class="bg-gradient-to-br from-caramel via-espressoSoft to-espresso text-cream pt-16 pb-10 border-t-4 border-blush">
+<!-- ... existing code ... -->
+    <div id="modal-panel" class="modal-panel-anim liquid-glass-strong relative w-full max-w-2xl rounded-3xl overflow-hidden">
+      <button id="modal-close-btn" type="button" aria-label="Close quick view"
+              class="liquid-glass absolute top-4 right-4 z-10 w-9 h-9 rounded-full hover:bg-rose hover:text-white flex items-center justify-center text-espresso transition-colors duration-700">
+<!-- ... existing code ... -->
+  <!-- ==================== INQUIRY BAG DRAWER MODAL ==================== -->
+  <div id="bag-drawer" class="modal-backdrop fixed inset-0 z-50 flex justify-end bg-espresso/25 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Quick Inquiry Bag">
+    <div class="drawer-panel-anim liquid-glass-strong w-full max-w-sm h-full flex flex-col rounded-l-3xl border-r-0">
+      <div class="p-5 border-b border-divider flex items-center justify-between bg-white/45">
+        <div>
+          <h3 class="font-serif font-bold text-xl text-espresso">Your Inquiry Bag</h3>
+          <p class="text-xs text-espressoSoft">Ask about all selected items in one WhatsApp message</p>
+        </div>
+        <button id="bag-close-btn" type="button" aria-label="Close bag"
+                class="liquid-glass w-9 h-9 rounded-full hover:bg-rose hover:text-white flex items-center justify-center text-espresso transition-colors duration-700">
+<!-- ... existing code ... -->
+  <!-- ==================== LIQUID GLASS TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="liquid-glass-strong pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 z-50 text-espresso text-xs sm:text-sm font-semibold px-5 py-3 rounded-full flex items-center gap-2.5 max-w-[90vw] whitespace-nowrap">
+    <span class="w-2 h-2 rounded-full bg-rose shrink-0"></span>
+    <span id="toast-message">Notification</span>
+  </div>
+
+  <!-- ==================== STORE DATA & INTERACTIVE ENGINE ==================== -->
+  <script>
+    const WHATSAPP_NUMBER = "2348026295917";
+
+    const SKIN_TONES = [
+      {
+        id: "coffee",
+        name: "Coffee",
+        swatchHex: "radial-gradient(circle at 32% 28%, #5A311E, #381B0E 70%, #241007 100%)",
+        badge: "Coffee Glow Edit",
+        heading: "Luminous & Even Care for Coffee Skin",
+        note: "Designed to revive dullness, fade uneven marks, and leave rich melanated skin soft, supple, and radiant without a greasy cast.",
+        recommendedIds: ["ultra-lightening-oil", "vitamin-c-serum", "flawless-face-cleanser"]
+      },
+      {
+        id: "chocolate",
+        name: "Chocolate",
+        swatchHex: "radial-gradient(circle at 32% 28%, #9C5A37, #753E21 72%, #522914 100%)",
+        badge: "Chocolate Glow Edit",
+        heading: "Balanced Brightness for Chocolate Skin",
+        note: "Smooths texture and boosts natural warmth so chocolate tones look clear, cushioned, and evenly lit from head to toe.",
+        recommendedIds: ["vitamin-c-serum", "ultra-lightening-lotion", "tomato-lightening-scrub"]
+      },
+      {
+        id: "caramel",
+        name: "Caramel",
+        swatchHex: "radial-gradient(circle at 32% 28%, #CA8553, #A86536 72%, #7E4822 100%)",
+        badge: "Caramel Glow Edit",
+        heading: "Golden Radiance for Caramel Skin",
+        note: "Helps smooth uneven patches and lock in lasting moisture so caramel undertones stay fresh, dewy, and vibrant.",
+        recommendedIds: ["ultra-lightening-oil", "ultra-lightening-lotion", "ultra-lightening-face-cream"]
+      },
+      {
+        id: "honey",
+        name: "Honey",
+        swatchHex: "radial-gradient(circle at 32% 28%, #E6B17A, #C98E55 72%, #A46D38 100%)",
+        badge: "Honey Glow Edit",
+        heading: "Dewy Clarity for Honey Skin",
+        note: "Lightweight hydration and gentle brightening support keep honey skin clear, smooth, and glowing.",
+        recommendedIds: ["vitamin-c-serum", "flawless-face-cleanser", "molato-lightening-soap"]
+      },
+      {
+        id: "butter",
+        name: "Butter",
+        swatchHex: "radial-gradient(circle at 32% 28%, #EBC49B, #D0A275 72%, #B18256 100%)",
+        badge: "Butter Glow Edit",
+        heading: "Soft Even-Tone Care for Butter Skin",
+        note: "Gentle exfoliation paired with nourishing moisture keeps butter skin smooth, calm, and naturally luminous.",
+        recommendedIds: ["tomato-lightening-scrub", "ultra-lightening-lotion", "vitamin-c-serum"]
+      },
+      {
+        id: "cream",
+        name: "Cream",
+        swatchHex: "radial-gradient(circle at 32% 28%, #F8DFC2, #E6C19B 72%, #C9A077 100%)",
+        badge: "Cream Glow Edit",
+        heading: "Gentle Glow Care for Cream Skin",
+        note: "Calming, fast-absorbing hydration and soft brightening help keep cream complexions balanced, smooth, and glowing.",
+        recommendedIds: ["flawless-face-cleanser", "ultra-lightening-face-cream", "ultra-lightening-oil"]
+      }
+    ];
+    function updateBagUI() {
+      const badge = document.getElementById("bag-count-badge");
+      badge.textContent = inquiryBag.length;
+      badge.classList.remove("scale-110");
+      void badge.offsetWidth;
+      badge.classList.add("scale-110");
+      setTimeout(() => badge.classList.remove("scale-110"), 900);
+
+      const modalBadge = document.getElementById("modal-bag-count-badge");
+      if (modalBadge) {
+        modalBadge.textContent = inquiryBag.length;
+        modalBadge.classList.remove("scale-110");
+        void modalBadge.offsetWidth;
+        modalBadge.classList.add("scale-110");
+        setTimeout(() => modalBadge.classList.remove("scale-110"), 900);
+      }
+
+      const list = document.getElementById("bag-items");
+<!-- ... existing code ... -->
+    function renderSwatches() {
+      const grid = document.getElementById("skin-swatch-grid");
+      grid.innerHTML = SKIN_TONES.map((tone, idx) => `
+        <button type="button" data-tone-id="${tone.id}"
+                style="--stagger: ${180 + idx * 140}ms;"
+                class="swatch-btn swatch-pop-in liquid-glass-strong ${selectedToneId === tone.id ? 'active' : ''} flex flex-col items-center justify-center px-4 py-6 sm:px-5 sm:py-7 rounded-[1.75rem] hover:bg-white/80 focus:outline-none">
+          <span class="swatch-orb w-16 h-16 sm:w-20 sm:h-20 rounded-full mb-3.5 border border-white/85 shadow-sm"
+                style="background:${tone.swatchHex};"></span>
+          <span class="font-bold text-sm sm:text-base text-espresso text-center leading-snug">${tone.name}</span>
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".swatch-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          triggerHaptic([12, 30, 12], btn);
+          selectedToneId = btn.dataset.toneId;
+          const tone = SKIN_TONES.find(t => t.id === selectedToneId);
+          renderSwatches();
+          renderRecommendations(false);
+          renderCatalog();
+          document.getElementById("change-shade-label").textContent = tone.name;
+          setTimeout(() => {
+            closeWelcomeOverlay();
+            document.getElementById("recommendations").scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast(`Routine curated for your ${tone.name} glow`);
+          }, 520);
+        });
+      });
+    }
+<!-- ... existing code ... -->
+    function renderCategoryTabs() {
+      const wrap = document.getElementById("category-tabs");
+      wrap.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" data-cat="${cat}"
+                class="px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-transform duration-[1400ms] hover:-translate-y-0.5 active:scale-[0.985] ${
+                  activeCategory === cat
+                    ? 'liquid-glass-gold text-white'
+                    : 'liquid-glass text-espressoSoft hover:text-espresso hover:bg-white/65'
+                }">
+          ${cat}
+        </button>
+      `).join("");
+<!-- ... existing code ... -->
+    // Event Listeners
+    document.getElementById("change-shade-btn").addEventListener("click", openWelcomeOverlay);
+    document.getElementById("hero-change-shade-btn").addEventListener("click", openWelcomeOverlay);
+    document.getElementById("modal-bag-btn").addEventListener("click", () => {
+      triggerHaptic(10, document.getElementById("modal-bag-btn"));
+      closeWelcomeOverlay();
+      openBag();
+    });
+    document.getElementById("skip-tone-btn").addEventListener("click", () => {
+      triggerHaptic(10, document.getElementById("skip-tone-btn"));
+      closeWelcomeOverlay();
+    });
+<!-- ... existing code ... -->
+    // rAF-batched Scroll Reveal Observer (single-frame guard)
+    let revealRafId = null;
+    const pendingReveals = new Set();
+
+    function flushReveals() {
+      revealRafId = null;
+      pendingReveals.forEach((el) => {
+        el.classList.add("visible");
+        observer.unobserve(el);
+      });
+      pendingReveals.clear();
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          pendingReveals.add(entry.target);
+        }
+      });
+      if (pendingReveals.size > 0 && !revealRafId) {
+        revealRafId = requestAnimationFrame(flushReveals);
+      }
+    }, { threshold: 0.08, rootMargin: "0px 0px -20px 0px" });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // rAF-throttled Pointer-Tracking Sheen Offset on Liquid Glass Cards (single-frame guard)
+    let sheenRafId = null;
+    let activeSheenCard = null;
+    let latestNormX = 0;
+
+    function flushSheen() {
+      sheenRafId = null;
+      if (activeSheenCard) {
+        const shiftPx = Math.round((latestNormX - 0.5) * 28);
+        activeSheenCard.style.transform = `translate3d(${shiftPx * 0.25}px, -5px, 0)`;
+      }
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".product-card");
+      if (!card) {
+        activeSheenCard = null;
+        return;
+      }
+      const rect = card.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      activeSheenCard = card;
+      latestNormX = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+
+      if (!sheenRafId) {
+        sheenRafId = requestAnimationFrame(flushSheen);
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", (e) => {
+      const card = e.target.closest && e.target.closest(".product-card");
+      if (card) {
+        card.style.transform = "";
+        if (activeSheenCard === card) activeSheenCard = null;
+      }
+    }, true);
+
+    // Initialize
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.body.style.overflow = "hidden";
+    renderSwatches();
+    renderRecommendations(false);
+    renderCategoryTabs();
+    renderCatalog();
+    updateBagUI();
+  </script>
+</body>
+</html>
